@@ -1,0 +1,29 @@
+{
+  "projectId": "4654098213422293590",
+  "title": "SiloSense - IoT Smart Grain Silo Monitor",
+  "designSystem": {
+    "assetId": "assets/2824246580642508705",
+    "displayName": "SiloSense Liquid Glass Industrial Dark",
+    "colorMode": "DARK",
+    "primaryColor": "#F59E0B",
+    "secondaryColor": "#10B981",
+    "tertiaryColor": "#EF4444",
+    "neutralColor": "#090E1A"
+  },
+  "screens": [
+    {
+      "id": "ef8ee04ea3f84deb81f147e689ee98db",
+      "title": "SiloSense Overview (3D Silo Variant)",
+      "deviceType": "MOBILE",
+      "screenshot": ".stitch/designs/page1_overview_3d.png",
+      "html": ".stitch/designs/page1_overview_3d.html"
+    },
+    {
+      "id": "8b92abfce5044d7eb6ef5a6c74b8b020",
+      "title": "SiloSense Analytics",
+      "deviceType": "MOBILE",
+      "screenshot": ".stitch/designs/page2_analytics.png",
+      "html": ".stitch/designs/page2_analytics.html"
+    }
+  ]
+}

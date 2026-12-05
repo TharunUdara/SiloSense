@@ -1,0 +1,10 @@
+{
+  "silo_01": {
+    "item_name": "Wheat Flour",
+    "distance_cm": 35.0,
+    "temperature": 29.5,
+    "humidity": 72.0,
+    "max_humidity_threshold": 75.0,
+    "check_alert_trigger": false
+  }
+}
