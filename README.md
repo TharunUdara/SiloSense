@@ -55,25 +55,60 @@
 
 | Component | Role | Interface |
 | :--- | :--- | :--- |
-| **ESP32 Dev
+| **ESP32 DevKit V1** | Main Wi-Fi microcontroller & Firebase RTDB client | Wi-Fi / HTTPS |
+| **HY-SRF05 / HC-SR04** | Ultrasonic grain level distance measurement (`3.0 cm` – `25.0 cm`) | Digital Trigger / Echo |
+| **AHT10** | High-precision internal silo temperature & humidity sensor | I2C (`SDA` / `SCL`) |
 
-🚀 Running the Project
-1. ESP32 Firmware Setup
-Open SmartGrainSilo/SmartGrainSilo.ino in Arduino IDE.
+- **3-Sample Median Filtering:** Eliminates ultrasonic echo spikes before streaming `distance_cm`, `temperature`, and `humidity` to Firebase Realtime Database.
+- **Single-Source Tank Calibration:** Sensor height bounds are configured in `SmartGrainSilo/SmartGrainSilo.ino` (`MIN_VALID_DISTANCE_CM` / `MAX_VALID_DISTANCE_CM`) and mirrored in `lib/core/constants/silo_constants.dart`.
 
-Copy SmartGrainSilo/secrets.example.h to SmartGrainSilo/secrets.h and enter your Wi-Fi credentials and Firebase RTDB URL/secret.
+---
 
-Flash the sketch to your ESP32 board.
+## 🏗️ Architecture Overview
 
-2. Flutter Mobile App
-Bash
-git clone [https://github.com/TharunUdara/SiloSense.git](https://github.com/TharunUdara/SiloSense.git)
-cd SiloSense
-flutter pub get
-flutter run
-👨‍💻 Author
-Tharun Udara
-
-Faculty of Technology, University of Colombo
-
-GitHub: @TharunUdara
+```text
+SiloSense/
+├── SmartGrainSilo/
+│   ├── SmartGrainSilo.ino
+│   └── secrets.example.h
+├── assets/models/
+│   └── grain_silo.glb
+├── docs/images/
+│   ├── cover_banner.jpg
+│   ├── silo_overview.jpg
+│   ├── silo_analytics.jpg
+│   └── hardware_prototype.jpg
+└── lib/
+    ├── main.dart
+    ├── core/
+    │   ├── config/silo_firebase_config.dart
+    │   ├── constants/silo_constants.dart
+    │   ├── services/
+    │   │   ├── alarm_notification_service.dart
+    │   │   ├── alarm_preferences_service.dart
+    │   │   ├── background_monitor_service.dart
+    │   │   └── voice_summary_service.dart
+    │   ├── theme/{app_colors.dart, app_theme.dart}
+    │   └── widgets/{ambient_glow_scaffold.dart, liquid_glass_card.dart}
+    └── features/silo_monitor/
+        ├── domain/
+        │   ├── entities/{silo_telemetry.dart, spoilage_assessment.dart, telemetry_point.dart}
+        │   ├── repositories/silo_repository.dart
+        │   └── usecases/evaluate_spoilage_risk.dart
+        ├── data/
+        │   ├── datasources/{firebase_silo_remote_datasource.dart, simulated_silo_datasource.dart}
+        │   ├── models/silo_telemetry_model.dart
+        │   └── repositories/silo_repository_impl.dart
+        └── presentation/
+            ├── providers/silo_monitor_providers.dart
+            ├── screens/silo_dashboard_shell.dart
+            └── widgets/
+                ├── top_app_bar_header.dart
+                ├── page_dot_indicator.dart
+                ├── silo_selector_carousel.dart
+                ├── hero_3d_silo_card.dart
+                ├── telemetry_metric_cards_row.dart
+                ├── spoilage_risk_banner.dart
+                ├── live_telemetry_chart_card.dart
+                ├── threshold_alarm_card.dart
+                └── voice_summary_cta_button.dart
