@@ -8,8 +8,8 @@
 #define ECHO_PIN 18
 
 // === VALID DISTANCE RANGE (Edit these two values to match your silo tank height) ===
-#define MIN_VALID_DISTANCE_CM 3.0    // Minimum sensor distance when silo is 100% full (cm)
-#define MAX_VALID_DISTANCE_CM 15.0  // Maximum sensor distance when silo is 0% empty (cm)
+#define MIN_VALID_DISTANCE_CM 4.0    // Minimum sensor distance when silo is 100% full (cm)
+#define MAX_VALID_DISTANCE_CM 14.0  // Maximum sensor distance when silo is 0% empty (cm)
 
 Adafruit_AHTX0 aht;
 FirebaseData fbdo;

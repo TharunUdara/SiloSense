@@ -5,10 +5,10 @@
 // MAX_VALID_DISTANCE_CM in SmartGrainSilo.ino.
 
 /// Sensor distance when silo is 100% full (cm).
-const double kMinValidDistanceCm = 3.0;
+const double kMinValidDistanceCm = 4.0;
 
 /// Sensor distance when silo is 0% empty (cm).
-const double kMaxValidDistanceCm = 15.0;
+const double kMaxValidDistanceCm = 14.0;
 
 double _lastValidPositiveDistanceCm =
     (kMinValidDistanceCm + kMaxValidDistanceCm) / 2.0;
