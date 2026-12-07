@@ -7,11 +7,11 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
-    <img src="https://img.shields.io/badge/Dart-3.x-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart" />
-    <img src="https://img.shields.io/badge/ESP32-Arduino_C++-E7352C?style=for-the-badge&logo=espressif&logoColor=white" alt="ESP32" />
-    <img src="https://img.shields.io/badge/Firebase-Realtime_DB-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase" />
-    <img src="https://img.shields.io/badge/State_Management-Riverpod-00A8E8?style=for-the-badge&logo=riverpod&logoColor=white" alt="Riverpod" />
+    <img src="[https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white)" alt="Flutter" />
+    <img src="[https://img.shields.io/badge/Dart-3.x-0175C2?style=for-the-badge&logo=dart&logoColor=white](https://img.shields.io/badge/Dart-3.x-0175C2?style=for-the-badge&logo=dart&logoColor=white)" alt="Dart" />
+    <img src="[https://img.shields.io/badge/ESP32-Arduino_C++-E7352C?style=for-the-badge&logo=espressif&logoColor=white](https://img.shields.io/badge/ESP32-Arduino_C++-E7352C?style=for-the-badge&logo=espressif&logoColor=white)" alt="ESP32" />
+    <img src="[https://img.shields.io/badge/Firebase-Realtime_DB-FFCA28?style=for-the-badge&logo=firebase&logoColor=black](https://img.shields.io/badge/Firebase-Realtime_DB-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)" alt="Firebase" />
+    <img src="[https://img.shields.io/badge/State_Management-Riverpod-00A8E8?style=for-the-badge&logo=riverpod&logoColor=white](https://img.shields.io/badge/State_Management-Riverpod-00A8E8?style=for-the-badge&logo=riverpod&logoColor=white)" alt="Riverpod" />
   </p>
 </div>
 
@@ -112,3 +112,29 @@ SiloSense/
                 ├── live_telemetry_chart_card.dart
                 ├── threshold_alarm_card.dart
                 └── voice_summary_cta_button.dart
+```
+
+---
+
+## 🚀 Running the Project
+
+### 1. ESP32 Firmware Setup
+1. Open `SmartGrainSilo/SmartGrainSilo.ino` in Arduino IDE.
+2. Copy `SmartGrainSilo/secrets.example.h` to `SmartGrainSilo/secrets.h` and enter your Wi-Fi credentials and Firebase RTDB URL/secret.
+3. Flash the sketch to your ESP32 board.
+
+### 2. Flutter Mobile App
+```bash
+git clone https://github.com/TharunUdara/SiloSense.git
+cd SiloSense
+flutter pub get
+flutter run
+```
+
+---
+
+## 👨‍💻 Author
+
+**Tharun Udara**  
+Faculty of Technology, University of Colombo  
+GitHub: [@TharunUdara](https://github.com/TharunUdara)
